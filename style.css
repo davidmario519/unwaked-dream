@@ -1,0 +1,293 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #08070d;
+  color: #f0ecf8;
+  font-family: "Pretendard", "Segoe UI", system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  cursor: grab;
+}
+
+#canvas-container:active {
+  cursor: grabbing;
+}
+
+/* Framed Manga Panel Entry Overlay */
+.manga-entry {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 42px 24px;
+  pointer-events: auto;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  background: radial-gradient(circle at center, transparent 54%, rgba(6, 5, 11, 0.92) 78%);
+}
+
+.manga-entry.entered {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.entry-top-bar {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: rgba(242, 238, 250, 0.82);
+}
+
+.manga-frame {
+  position: relative;
+  width: min(76vw, 960px);
+  height: min(72vh, 620px);
+  background: transparent;
+  border: 5px solid #f4f1ea;
+  box-shadow:
+    0 0 0 3px #09080f,
+    0 0 0 9px rgba(244, 241, 234, 0.14),
+    0 24px 64px rgba(0, 0, 0, 0.75);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 26px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.manga-frame:hover {
+  transform: scale(1.012);
+  box-shadow:
+    0 0 0 3px #09080f,
+    0 0 0 11px rgba(244, 241, 234, 0.32),
+    0 28px 72px rgba(0, 0, 0, 0.85);
+}
+
+.enter-cta {
+  background: #0a0910;
+  color: #ffffff;
+  border: 2px solid #f4f1ea;
+  padding: 10px 22px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  box-shadow: 4px 4px 0 #f4f1ea;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.manga-frame:hover .enter-cta {
+  background: #f4f1ea;
+  color: #0a0910;
+  transform: translate(-2px, -2px);
+}
+
+.entry-caption {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: rgba(235, 230, 245, 0.72);
+}
+
+/* HUD visibility after enter */
+.hud-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease 0.2s;
+}
+
+body.is-entered .hud-hidden {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.is-entered .hud-header {
+  pointer-events: none;
+}
+
+/* Header */
+.hud-header {
+  position: fixed;
+  top: 20px;
+  left: 24px;
+  z-index: 10;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+.hud-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  color: #f4f1ea;
+}
+
+.hud-subtitle {
+  margin-top: 3px;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: rgba(235, 200, 230, 0.8);
+}
+
+.hud-hint {
+  margin-top: 7px;
+  font-size: 11px;
+  color: rgba(210, 208, 228, 0.68);
+}
+
+/* Bottom Controls */
+.camera-presets {
+  position: fixed;
+  bottom: 20px;
+  left: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  z-index: 10;
+}
+
+.mode-group, .preset-group {
+  display: flex;
+  gap: 6px;
+}
+
+.mode-btn, .preset-btn {
+  background: rgba(10, 9, 18, 0.82);
+  border: 1.5px solid rgba(244, 241, 234, 0.32);
+  color: #e6e2f2;
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.18s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.preset-btn span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: rgba(244, 241, 234, 0.16);
+  color: #ffffff;
+  font-size: 10px;
+}
+
+.mode-btn:hover, .preset-btn:hover {
+  border-color: #f4f1ea;
+  background: rgba(28, 24, 44, 0.92);
+}
+
+.mode-btn.active {
+  background: #f4f1ea;
+  color: #09080f;
+  border-color: #f4f1ea;
+}
+
+.preset-btn.active {
+  border-color: #f3b5dc;
+  background: rgba(58, 28, 72, 0.88);
+  color: #ffffff;
+}
+
+/* Shader Control Panel */
+.control-panel {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 234px;
+  background: rgba(10, 9, 18, 0.84);
+  border: 1.5px solid rgba(244, 241, 234, 0.28);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.panel-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #f4f1ea;
+  padding: 11px 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.panel-body {
+  padding: 6px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  border-top: 1px solid rgba(244, 241, 234, 0.14);
+}
+
+.control-panel.collapsed .panel-body {
+  display: none;
+}
+
+.control-panel.collapsed .chevron {
+  transform: rotate(-90deg);
+}
+
+.ctrl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: rgba(232, 228, 244, 0.88);
+}
+
+.ctrl-row input[type="range"] {
+  width: 100%;
+  accent-color: #f3b5dc;
+  cursor: pointer;
+}
+
+.ctrl-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 2px;
+  font-size: 11px;
+  color: rgba(232, 228, 244, 0.88);
+}
+
+.ctrl-checks label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+
+.ctrl-checks input[type="checkbox"] {
+  accent-color: #f3b5dc;
+}
