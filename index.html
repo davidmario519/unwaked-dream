@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unwaked Dream — Rose Window Cathedral WebGL</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Framed Manga Panel Entry Overlay ("CLICK THE PANEL TO ENTER") -->
+  <div class="manga-entry" id="manga-entry">
+    <div class="entry-top-bar">
+      <span>UNWAKED DREAM · ROSE WINDOW</span>
+      <span>LIVE 3D WEBGL INK SHADER</span>
+    </div>
+    <button class="manga-frame" id="enter-btn" aria-label="패널 클릭하여 3D 공간 입장">
+      <span class="enter-cta">CLICK THE PANEL TO ENTER →</span>
+    </button>
+    <div class="entry-caption">입장 후 마우스 드래그로 가까이 다가가거나 올려다보세요 · 모든 각도에서 잉크선이 실시간으로 다시 그려집니다</div>
+  </div>
+
+  <!-- Top-left title & hint (visible after entering) -->
+  <header class="hud-header hud-hidden" id="hud-header">
+    <div class="hud-title">UNWAKED DREAM</div>
+    <div class="hud-subtitle">ROSE WINDOW · REAL-TIME MANGA INK &amp; CEL WEBGL</div>
+    <div class="hud-hint">드래그: 궤도 회전 · 휠: 줌 · 키 1–3: 시점 · M: 만화/컬러 전환</div>
+  </header>
+
+  <!-- Bottom-left camera presets + Render Mode switcher -->
+  <nav class="camera-presets hud-hidden" id="camera-presets" aria-label="카메라 및 렌더 모드">
+    <div class="mode-group">
+      <button class="mode-btn active" data-mode="0">MANGA INK</button>
+      <button class="mode-btn" data-mode="1">HYBRID</button>
+      <button class="mode-btn" data-mode="2">ANIME COLOR</button>
+    </div>
+    <div class="preset-group">
+      <button class="preset-btn active" data-preset="0"><span>1</span> 정면 장미창</button>
+      <button class="preset-btn" data-preset="1"><span>2</span> 광각 천장</button>
+      <button class="preset-btn" data-preset="2"><span>3</span> 로우앵글 측랑</button>
+    </div>
+  </nav>
+
+  <!-- Top-right collapsible shader controls -->
+  <aside class="control-panel hud-hidden" id="control-panel">
+    <button class="panel-toggle" id="panel-toggle" title="셰이더 설정 열기/닫기">
+      <span>INK SHADER</span>
+      <span class="chevron">▾</span>
+    </button>
+    <div class="panel-body" id="panel-body">
+      <label class="ctrl-row">
+        <span>잉크 아웃라인 굵기</span>
+        <input type="range" id="ctrl-ink" min="0" max="2.4" step="0.05" value="1.45" />
+      </label>
+      <label class="ctrl-row">
+        <span>스크린톤 망점 (Halftone)</span>
+        <input type="range" id="ctrl-halftone" min="0" max="1.5" step="0.05" value="0.95" />
+      </label>
+      <label class="ctrl-row">
+        <span>펜 해칭 (Cross-Hatch)</span>
+        <input type="range" id="ctrl-hatch" min="0" max="1.5" step="0.05" value="0.85" />
+      </label>
+      <label class="ctrl-row">
+        <span>툰 명암 단계</span>
+        <input type="range" id="ctrl-bands" min="2" max="5" step="1" value="3" />
+      </label>
+      <label class="ctrl-row">
+        <span>할레이션 블룸</span>
+        <input type="range" id="ctrl-bloom" min="0" max="1.6" step="0.05" value="0.45" />
+      </label>
+      <div class="ctrl-checks">
+        <label><input type="checkbox" id="ctrl-parallax" checked /> 마우스 패럴랙스</label>
+        <label><input type="checkbox" id="ctrl-dust" checked /> 공기 먼지</label>
+      </div>
+    </div>
+  </aside>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
